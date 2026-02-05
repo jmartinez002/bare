@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { Plan } from '@/lib/types';
 import { MOCK_PLANS } from '@/lib/services/mockData';
 import { usePlans } from '@/lib/contexts/PlanContext';
@@ -10,7 +10,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 
 type Tab = 'my_plans' | 'find_plans' | 'saved' | 'completed';
 
-export default function PlansPage() {
+function PlansContent() {
     const [activeTab, setActiveTab] = useState<Tab>('my_plans');
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -410,5 +410,13 @@ export default function PlansPage() {
 
             </main>
         </div>
+    );
+}
+
+export default function PlansPage() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <PlansContent />
+        </Suspense>
     );
 }
